@@ -30,25 +30,32 @@
 
 
 
-            Console.WriteLine("Start Program");
+            //Console.WriteLine("Start Program");
 
-            Console.Write("Enter your first name: ");
-            string firstName = Console.ReadLine();
+            //Console.Write("Enter your first name: ");
+            //string firstName = Console.ReadLine();
 
-            Console.Write("Enter your last name: ");
-            string lastName = Console.ReadLine();
+            //Console.Write("Enter your last name: ");
+            //string lastName = Console.ReadLine();
 
-            Console.Write("Enter your age: ");
-
-
-            //byte myAge = byte.Parse(Console.ReadLine());
-
-            int randomNumeberInput = 17;
-            byte myAge = Convert.ToByte(randomNumeberInput);
+            //Console.Write("Enter your age: ");
 
 
+            ////byte myAge = byte.Parse(Console.ReadLine());
 
-            Console.WriteLine($"Gamarjoba Me Mqvia {firstName} {lastName}, Chemi Asaki {myAge}");
+            //int randomNumeberInput = 17;
+            //byte myAge = Convert.ToByte(randomNumeberInput);
+
+
+            //Console.WriteLine($"Gamarjoba Me Mqvia {firstName} {lastName}, Chemi Asaki {myAge}");
+
+
+
+
+            //double a = 200.51;
+            //int b = Convert.ToInt32(a);
+
+
 
         }
     }
