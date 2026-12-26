@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Lecture7.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Lecture7"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Lecture7.Models"
+    mc:Ignorable="d">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="Wide">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="1000" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+                <VisualState x:Name="Narrow">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="SideColumn.Width" Value="0" />
+                        <Setter Target="LayoutRoot.ColumnSpacing" Value="0" />
+                        <Setter Target="LayoutRoot.Padding" Value="16,8,16,24" />
+                        <Setter Target="SidePanel.(Grid.Column)" Value="0" />
+                        <Setter Target="SidePanel.(Grid.Row)" Value="2" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid>
+        <Grid
+            x:Name="LayoutRoot"
+            MaxWidth="1200"
+            Padding="32,8,32,32"
+            ColumnSpacing="24"
+            RowSpacing="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="SideColumn" Width="400" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.ColumnSpan="2" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock x:Name="GreetingText" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock Style="{StaticResource SecondaryTextStyle}" Text="Here's what's happening with your account." />
+                </StackPanel>
+                <Button
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Sign out"
+                    Click="SignOut_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontSize="14" Glyph="&#xE7E8;" />
+                        <TextBlock Text="Sign out" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Main column -->
+            <StackPanel Grid.Row="1" Spacing="24">
+
+                <!-- Account card -->
+                <Grid
+                    MinHeight="220"
+                    Padding="28"
+                    CornerRadius="12"
+                    RowSpacing="12">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Offset="0" Color="#0B3D6E" />
+                            <GradientStop Offset="0.6" Color="#145E8C" />
+                            <GradientStop Offset="1" Color="#1C8A8F" />
+                        </LinearGradientBrush>
+                    </Grid.Background>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon
+                                FontSize="18"
+                                Foreground="White"
+                                Glyph="&#xE825;" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                CharacterSpacing="80"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Opacity="0.85"
+                                Text="MINI BANK · CURRENT ACCOUNT" />
+                        </StackPanel>
+                        <Border
+                            Padding="10,3"
+                            HorizontalAlignment="Right"
+                            Background="#33FFFFFF"
+                            CornerRadius="10">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="{x:Bind Client.Account.Currency}" />
+                        </Border>
+                    </Grid>
+
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                        <TextBlock
+                            Foreground="White"
+                            Opacity="0.8"
+                            Text="Available balance" />
+                        <TextBlock Foreground="White">
+                            <Run
+                                FontSize="44"
+                                FontWeight="SemiBold"
+                                Text="{x:Bind Client.Account.BalanceDisplay, Mode=OneWay}" />
+                            <Run
+                                FontSize="22"
+                                Text="{x:Bind Client.Account.Currency}" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <Grid Grid.Row="2" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="White"
+                                Opacity="0.75"
+                                Text="Account number" />
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontFamily="Cascadia Mono, Consolas"
+                                    FontSize="16"
+                                    Foreground="White"
+                                    IsTextSelectionEnabled="True"
+                                    Text="{x:Bind Client.Account.FormattedNumber}" />
+                                <Button
+                                    x:Name="CopyButton"
+                                    Padding="6"
+                                    Background="Transparent"
+                                    AutomationProperties.Name="Copy account number"
+                                    BorderThickness="0"
+                                    Click="CopyNumber_Click"
+                                    ToolTipService.ToolTip="Copy account number">
+                                    <FontIcon
+                                        x:Name="CopyIcon"
+                                        FontSize="14"
+                                        Foreground="White"
+                                        Glyph="&#xE8C8;" />
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="White"
+                                Opacity="0.75"
+                                Text="Account holder" />
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="{x:Bind Client.FullName}" />
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="White"
+                                Opacity="0.75">
+                                <Run Text="ID" />
+                                <Run Text="{x:Bind Client.MaskedPersonalId}" />
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- Money actions -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="16">
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Move money" />
+
+                        <SelectorBar x:Name="ActionSelector" SelectionChanged="ActionSelector_SelectionChanged">
+                            <SelectorBarItem x:Name="DepositTab" IsSelected="True" Text="Deposit">
+                                <SelectorBarItem.Icon>
+                                    <FontIcon Glyph="&#xE710;" />
+                                </SelectorBarItem.Icon>
+                            </SelectorBarItem>
+                            <SelectorBarItem x:Name="WithdrawTab" Text="Withdraw">
+                                <SelectorBarItem.Icon>
+                                    <FontIcon Glyph="&#xE8C7;" />
+                                </SelectorBarItem.Icon>
+                            </SelectorBarItem>
+                            <SelectorBarItem x:Name="TransferTab" Text="Transfer">
+                                <SelectorBarItem.Icon>
+                                    <FontIcon Glyph="&#xE724;" />
+                                </SelectorBarItem.Icon>
+                            </SelectorBarItem>
+                        </SelectorBar>
+
+                        <TextBlock x:Name="ActionDescription" Style="{StaticResource SecondaryTextStyle}" />
+
+                        <StackPanel x:Name="RecipientPanel" Spacing="6" Visibility="Collapsed">
+                            <ComboBox
+                                x:Name="RecipientBox"
+                                HorizontalAlignment="Stretch"
+                                Header="Recipient"
+                                PlaceholderText="Choose who receives the money"
+                                SelectionChanged="RecipientBox_SelectionChanged">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Client">
+                                        <Grid ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <PersonPicture
+                                                Width="28"
+                                                Height="28"
+                                                DisplayName="{x:Bind FullName}" />
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{x:Bind FullName}" />
+                                                <TextBlock
+                                                    FontFamily="Cascadia Mono, Consolas"
+                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Text="{x:Bind Account.FormattedNumber}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock
+                                x:Name="RecipientNote"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="8">
+                            <NumberBox
+                                x:Name="AmountBox"
+                                Header="Amount"
+                                KeyDown="AmountBox_KeyDown"
+                                Minimum="0"
+                                PlaceholderText="0.00"
+                                SpinButtonPlacementMode="Hidden"
+                                ValueChanged="AmountBox_ValueChanged" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Click="QuickAmount_Click" Content="20" Tag="20" />
+                                <Button Click="QuickAmount_Click" Content="50" Tag="50" />
+                                <Button Click="QuickAmount_Click" Content="100" Tag="100" />
+                                <Button Click="QuickAmount_Click" Content="500" Tag="500" />
+                                <Button
+                                    x:Name="AllButton"
+                                    Click="AllAmount_Click"
+                                    Content="Entire balance"
+                                    Visibility="Collapsed" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <InfoBar
+                            x:Name="ResultBar"
+                            Closed="ResultBar_Closed"
+                            IsClosable="True"
+                            Visibility="Collapsed" />
+
+                        <Button
+                            x:Name="SubmitButton"
+                            MinWidth="180"
+                            HorizontalAlignment="Right"
+                            Click="Submit_Click"
+                            Style="{StaticResource AccentButtonStyle}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Side column -->
+            <StackPanel
+                x:Name="SidePanel"
+                Grid.Row="1"
+                Grid.Column="1"
+                Spacing="24">
+
+                <!-- Activity -->
+                <Border Style="{StaticResource CardStyle}" Padding="24,20">
+                    <StackPanel Spacing="12">
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Recent activity" />
+
+                        <StackPanel
+                            x:Name="EmptyHistory"
+                            Padding="0,24"
+                            HorizontalAlignment="Center"
+                            Spacing="8">
+                            <FontIcon
+                                FontSize="32"
+                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                Glyph="&#xE81C;" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource SecondaryTextStyle}"
+                                Text="No transactions yet." />
+                        </StackPanel>
+
+                        <ListView
+                            x:Name="HistoryList"
+                            MaxHeight="440"
+                            Margin="-12,0"
+                            ItemsSource="{x:Bind Client.Account.History}"
+                            SelectionMode="None">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Transaction">
+                                    <Grid Padding="0,10" ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border
+                                            Width="36"
+                                            Height="36"
+                                            VerticalAlignment="Center"
+                                            Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                            CornerRadius="18">
+                                            <FontIcon FontSize="16" Glyph="{x:Bind Glyph}" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock
+                                                Text="{x:Bind Title}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Text="{x:Bind Subtitle}" />
+                                        </StackPanel>
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            FontWeight="SemiBold"
+                                            Foreground="{x:Bind local:Ui.AmountBrush(IsIncoming)}"
+                                            Text="{x:Bind AmountText}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+                </Border>
+
+                <!-- All Client objects -->
+                <Border Style="{StaticResource CardStyle}" Padding="24,20">
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Bank clients" />
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="Every Client object in memory. Balances update live after a transfer."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{x:Bind Clients}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:Client">
+                                    <Grid Padding="0,8" ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <PersonPicture
+                                            Width="32"
+                                            Height="32"
+                                            DisplayName="{x:Bind FullName}" />
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind FullName}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                FontFamily="Cascadia Mono, Consolas"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Text="{x:Bind Account.Number}" />
+                                        </StackPanel>
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            FontWeight="SemiBold"
+                                            Text="{x:Bind Account.BalanceText, Mode=OneWay}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>
