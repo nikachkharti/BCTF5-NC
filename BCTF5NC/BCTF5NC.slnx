@@ -5,4 +5,8 @@
   <Project Path="Lecture4/Lecture4.csproj" Id="90198153-935d-423d-8559-4937f3f3d9d4" />
   <Project Path="Lecture5/Lecture5.csproj" Id="ed344e19-479c-437f-ae58-e0998d022a96" />
   <Project Path="Lecture6/Lecture6.csproj" Id="c5434018-b450-42a5-8c76-00a320ea96d4" />
+  <Project Path="Lecture7/Lecture7.csproj" Id="c7c68200-e416-4e6e-933b-3808f6951371">
+    <Platform Project="x64" />
+    <Deploy />
+  </Project>
 </Solution>

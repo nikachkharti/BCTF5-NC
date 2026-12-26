@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Lecture7 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Lecture7 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
