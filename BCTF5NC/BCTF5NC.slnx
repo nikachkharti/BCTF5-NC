@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/Lecture7/">
+    <Project Path="Lecture7ConsoleApp/Lecture7ConsoleApp.csproj" Id="20899013-fc70-4070-84cb-37c350913bd2" />
+    <Project Path="Lecture7DesktopApp/Lecture7DesktopApp.csproj" Id="2e90cf0a-1116-4f2e-bab7-2a273e20ede3" />
+    <Project Path="Lecture7Logic/Lecture7Logic.csproj" Id="c345792d-6cc4-40db-8376-2446824979a4" />
+  </Folder>
   <Project Path="Lecture1/Lecture1.csproj" />
   <Project Path="Lecture2/Lecture2.csproj" Id="92aa34c5-273d-4bbd-a2e2-b5cbb46ba153" />
   <Project Path="Lecture3/Lecture3.csproj" Id="43b5061e-9e4d-425d-b4a6-752415b532dc" />
