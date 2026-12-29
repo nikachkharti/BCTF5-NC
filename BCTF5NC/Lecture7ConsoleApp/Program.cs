@@ -1,4 +1,5 @@
 ﻿using Lecture7Logic.Models;
+using Lecture7Logic.Service;
 
 namespace Lecture7ConsoleApp
 {
@@ -9,9 +10,12 @@ namespace Lecture7ConsoleApp
             try
             {
                 const string filePath = @"C:\Users\User\Desktop\IT STEP\BCTF5-NC\BCTF5NC\Lecture7Logic\Data\vehicles.csv";
+                VehicleService vs = new();
+
                 var cars = TransformToVechicles(filePath);
-
-
+                //var allMercedeses = vs.GetAllMercedeses(cars);
+                //var allBmws = vs.GetAllBmws(cars);
+                var autoamticBmws = vs.GetAllAutomaticBmws(cars);
 
             }
             catch (Exception ex)
