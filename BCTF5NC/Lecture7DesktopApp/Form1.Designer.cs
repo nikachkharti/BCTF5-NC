@@ -28,25 +28,25 @@
         /// </summary>
         private void InitializeComponent()
         {
-            testBtn = new Button();
+            loadCardsBtn = new Button();
             SuspendLayout();
             // 
-            // testBtn
+            // loadCardsBtn
             // 
-            testBtn.Location = new Point(237, 109);
-            testBtn.Name = "testBtn";
-            testBtn.Size = new Size(228, 34);
-            testBtn.TabIndex = 0;
-            testBtn.Text = "გამარჯობა ვარ სატესტო ღილაკი";
-            testBtn.UseVisualStyleBackColor = true;
-            testBtn.Click += testBtn_Click;
+            loadCardsBtn.Location = new Point(237, 109);
+            loadCardsBtn.Name = "loadCardsBtn";
+            loadCardsBtn.Size = new Size(228, 34);
+            loadCardsBtn.TabIndex = 0;
+            loadCardsBtn.Text = "მაჩვენე მანქანები";
+            loadCardsBtn.UseVisualStyleBackColor = true;
+            loadCardsBtn.Click += testBtn_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(testBtn);
+            Controls.Add(loadCardsBtn);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
@@ -55,6 +55,6 @@
 
         #endregion
 
-        private Button testBtn;
+        private Button loadCardsBtn;
     }
 }

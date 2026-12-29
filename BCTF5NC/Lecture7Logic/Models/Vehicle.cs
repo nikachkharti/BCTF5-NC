@@ -12,7 +12,7 @@
         public int Combined { get; set; }
         public int Highway { get; set; }
 
-        public static Vehicle Parse(string arg)
+        private static Vehicle Parse(string arg)
         {
             Vehicle result = new();
             string[] carAsArray = arg.Split(',');
@@ -30,6 +30,16 @@
             return result;
         }
 
+
+        public static List<Vehicle> TransformToVechicles(string filePath)
+        {
+            string[] fileInfoAsText = File.ReadAllLines(filePath);
+            List<Vehicle> vehicles = new();
+            for (int i = 1; i < fileInfoAsText.Length; i++)
+                vehicles.Add(Parse(fileInfoAsText[i]));
+
+            return vehicles;
+        }
 
         public double CalculateFuelConsumption()
         {
